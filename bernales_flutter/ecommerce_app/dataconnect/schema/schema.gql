@@ -1,0 +1,62 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  bio: String
+}
+
+type Perfume @table {
+  name: String!
+  brand: String!
+  createdAt: Timestamp!
+  description: String
+  perfumer: String
+  yearReleased: Int
+  imageUrl: String
+  fragranceFamily: String
+}
+
+type Note @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+  category: String
+}
+
+type PerfumeNote @table(key: ["perfume", "note"]) {
+  perfume: Perfume!
+  note: Note!
+  createdAt: Timestamp!
+  prominence: String
+}
+
+type JournalEntry @table {
+  user: User!
+  perfume: Perfume!
+  rating: Int!
+  wornDate: Date!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  reviewText: String
+  occasion: String
+  weather: String
+  location: String
+  isPublic: Boolean
+}
+
+type PerfumeList @table {
+  user: User!
+  name: String!
+  isPublic: Boolean!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+}
+
+type ListItem @table(key: ["perfumeList", "perfume"]) {
+  perfumeList: PerfumeList!
+  perfume: Perfume!
+  position: Int!
+  note: String
+}
